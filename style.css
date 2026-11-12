@@ -1,0 +1,99 @@
+/*
+  Multi Layer Text Animation
+  Reconstructed from the HTML/CSS code panels in the supplied video.
+*/
+
+/* Make the custom property animatable in browsers that support @property. */
+@property --t {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: linear-gradient(
+    to right top,
+    #051937,
+    #004d7a,
+    #008793,
+    #00bf72,
+    #a8eb12
+  );
+}
+
+h1 {
+  display: flex;
+  margin: 0;
+  color: deeppink;
+  font-weight: 900;
+  font-size: clamp(3rem, 18vw, 190px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 0.04em;
+  -webkit-text-stroke-color: black;
+  transform: skew(-10deg);
+  white-space: nowrap;
+}
+
+h1 span {
+  --t: 0.17em;
+  display: block;
+  text-shadow:
+    0 0 darkorchid,
+    0 0 orange,
+    0 0 darkorchid,
+    0 0 turquoise;
+  animation: animate 1800ms forwards var(--delay, 0ms);
+  transform: translate3d(var(--t), var(--t), 0);
+}
+
+h1 span:nth-child(2) { --delay: 300ms; }
+h1 span:nth-child(3) { --delay: 600ms; }
+h1 span:nth-child(4) { --delay: 900ms; }
+h1 span:nth-child(5) { --delay: 1200ms; }
+h1 span:nth-child(6) { --delay: 1500ms; }
+
+@keyframes animate {
+  to {
+    --t: 0.17em;
+    text-shadow:
+      0.05em 0.05em darkorchid,
+      0.08em 0.08em orange,
+      0.11em 0.11em deeppink,
+      0.14em 0.14em darkorchid,
+      0.17em 0.17em #3ad59f;
+  }
+}
+
+/* Keep the word comfortably inside smaller screens. */
+@media (max-width: 520px) {
+  h1 {
+    font-size: clamp(2.5rem, 17vw, 5.5rem);
+    letter-spacing: 0.015em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 span {
+    animation-duration: 1ms;
+    animation-delay: 0ms !important;
+    --t: 0.17em;
+    text-shadow:
+      0.05em 0.05em darkorchid,
+      0.08em 0.08em orange,
+      0.11em 0.11em deeppink,
+      0.14em 0.14em darkorchid,
+      0.17em 0.17em #3ad59f;
+  }
+}
